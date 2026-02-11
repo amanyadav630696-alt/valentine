@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>For Ujala ❤️</title>
+
+<style>
+body{
+    margin:0;
+    padding:0;
+    background:linear-gradient(to bottom,#ff4e8a,#ff9ecf);
+    overflow:hidden;
+    font-family:'Segoe UI',sans-serif;
+    text-align:center;
+    color:white;
+    transition:1s;
+}
+
+h1{
+    margin-top:80px;
+    font-size:40px;
+}
+
+.buttons{
+    margin-top:40px;
+}
+
+button{
+    padding:15px 30px;
+    border:none;
+    border-radius:30px;
+    cursor:pointer;
+    transition:0.4s;
+}
+
+/* YES initially hidden */
+#yes{
+    background:#ff0066;
+    color:white;
+    font-size:5px;
+    transform:scale(0.1);
+    opacity:0;
+}
+
+/* BIG YES reveal */
+.bigYes{
+    opacity:1 !important;
+    animation:pop 0.6s ease forwards;
+}
+
+@keyframes pop{
+    0%{transform:scale(0);}
+    70%{transform:scale(2.5);}
+    100%{transform:scale(2);}
+}
+
+#no{
+    background:white;
+    color:#ff0066;
+    position:absolute;
+    font-size:18px;
+}
+
+#messageBox{
+    margin-top:20px;
+    font-size:20px;
+    font-weight:bold;
+}
+
+#finalScreen{
+    display:none;
+    margin-top:40px;
+    opacity:0;
+    transition:1.5s;
+}
+
+img{
+    width:250px;
+    border-radius:20px;
+    box-shadow:0 0 20px rgba(0,0,0,0.3);
+}
+
+/* Heart rain */
+.heart{
+    position:absolute;
+    color:white;
+    animation:fall 5s linear infinite;
+}
+
+@keyframes fall{
+    0%{top:-10%; opacity:1;}
+    100%{top:110%; opacity:0;}
+}
+</style>
+</head>
+
+<body>
+
+<!-- Background Music -->
+<audio id="bgMusic" autoplay loop>
+  <source src="romantic.mp3" type="audio/mpeg">
+</audio>
+
+<h1>Will you be my Valentine, Ujala? ❤️</h1>
+
+<div class="buttons">
+    <button id="yes" onclick="accept()">YES 💖</button>
+    <button id="no" onclick="moveNo()">No 😜</button>
+</div>
+
+<div id="messageBox"></div>
+
+<div id="finalScreen">
+    <h2 style="font-size:32px;">She said YES ❤️</h2>
+    <h2>Congratulations Ujala! ❤️</h2>
+    <h3>You are officially Aman’s Valentine forever! 💖</h3>
+    <img src="IMG-20241007-WA0032.jpg">
+</div>
+
+<script>
+let noMessages=[
+"Are you sure? 😢",
+"Pakka? 😳",
+"Soch lo dobara… 🤔",
+"Main ro dunga 🥺",
+"Itni jaldi mana kar diya? 😭",
+"Last chance madam 😏"
+];
+
+let index=0;
+let yesBtn=document.getElementById("yes");
+let noBtn=document.getElementById("no");
+let music=document.getElementById("bgMusic");
+
+/* Autoplay fix */
+window.addEventListener("load", function(){
+    let playPromise = music.play();
+    if(playPromise !== undefined){
+        playPromise.catch(()=>{
+            document.body.addEventListener("click", function(){
+                music.play();
+            }, { once:true });
+        });
+    }
+});
+
+function moveNo(){
+
+    if(index<noMessages.length){
+
+        document.getElementById("messageBox").innerHTML=noMessages[index];
+        index++;
+
+        let x=Math.random()*(window.innerWidth-100);
+        let y=Math.random()*(window.innerHeight-100);
+
+        noBtn.style.left=x+"px";
+        noBtn.style.top=y+"px";
+
+    } else {
+
+        noBtn.style.display="none";
+        document.getElementById("messageBox").innerHTML="Ab bachne ka koi option nahi 😌";
+
+        yesBtn.classList.add("bigYes");
+    }
+}
+
+function accept(){
+
+    document.body.style.background="linear-gradient(to bottom,#ff2e63,#ff9ecf)";
+
+    document.querySelector(".buttons").style.opacity="0";
+    document.getElementById("messageBox").style.opacity="0";
+
+    setTimeout(()=>{
+        document.querySelector(".buttons").style.display="none";
+        document.getElementById("messageBox").style.display="none";
+
+        let final=document.getElementById("finalScreen");
+        final.style.display="block";
+
+        setTimeout(()=>{
+            final.style.opacity="1";
+        },100);
+
+    },800);
+}
+
+/* Heart rain */
+function createHeart(){
+    let heart=document.createElement("div");
+    heart.classList.add("heart");
+    heart.innerHTML="❤️";
+    heart.style.left=Math.random()*100+"vw";
+    heart.style.fontSize=(Math.random()*20+15)+"px";
+    document.body.appendChild(heart);
+
+    setTimeout(()=>{heart.remove();},5000);
+}
+
+setInterval(createHeart,300);
+</script>
+
+</body>
+</html>
